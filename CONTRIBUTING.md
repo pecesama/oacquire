@@ -10,7 +10,7 @@ exists, open an issue with the DOI and the `note` code from your report.
 git clone https://github.com/pecesama/oacquire.git
 cd oacquire
 pip install -e ".[dev]"
-pytest          # 29 tests, all offline
+pytest          # 40 tests, all offline
 pyflakes oacquire/
 ```
 

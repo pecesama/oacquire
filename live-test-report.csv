@@ -1,0 +1,2 @@
+row_index,title,authors,pmid,doi,pmcid_original,pmcid_resolved,source,status,pdf_url,filename,note,trail
+1,PMC live test,Test,,10.3390/ijms18010127,,PMC5297761,PMC,downloaded,https://pmc-oa-opendata.s3.amazonaws.com/PMC5297761.1/PMC5297761.1.pdf,10.3390_ijms18010127.pdf,downloaded,find:PMC:idconv_pmcid_found | find:PMC:pmc_aws_pdf_found:v1 | get:PMC:downloaded

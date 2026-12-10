@@ -47,7 +47,7 @@ Attempted in this order:
 
 | # | Source | Requires | Notes |
 |---|---|---|---|
-| 1 | **PubMed Central** | — | NCBI OA API; auto-converts PMID/DOI → PMCID |
+| 1 | **PubMed Central** | — | PMC Cloud Service (AWS Open Data) metadata; auto-converts PMID/DOI → PMCID |
 | 2 | **Europe PMC** | — | EBI REST API; strong biomedical coverage |
 | 3 | **Unpaywall** | `--email` | Per their Terms of Service |
 | 4 | **OpenAlex** | `--openalex-api-key` | Opt-in via `--openalex` |

@@ -177,6 +177,7 @@ def _process_row_cli(
         "pdf_url": result.pdf_url,
         "filename": result.pdf_path.name if result.pdf_path else "",
         "note": result.note,
+        "trail": result.trail,
     }
 
 

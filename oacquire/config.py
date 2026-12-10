@@ -37,15 +37,20 @@ logger = logging.getLogger("oacquire")
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-TOOL_VERSION = "2.0.0"
+TOOL_VERSION = "2.0.1"
 DEFAULT_TIMEOUT = 30
 DEFAULT_DELAY = 0.5
 DEFAULT_WORKERS = 1
 
 USER_AGENT = (
-    f"open-pdf-downloader/{TOOL_VERSION} "
+    f"OAcquire/{TOOL_VERSION} "
     "(+https://github.com/pecesama/oacquire)"
 )
+
+# Trail: one entry per discovery step ("find:<Source>:<note>") and per
+# download attempt ("get:<Source>:<note>"), joined into a single CSV cell.
+TRAIL_SEPARATOR = " | "
+TRAIL_ENTRY_MAX_CHARS = 300
 
 DOI_REGEX = re.compile(r"10\.\d{4,9}/[-._;()/:A-Z0-9]+", re.IGNORECASE)
 PDF_LIKE_RE = re.compile(r"(?:\.pdf(?:$|[?#]))|(?:/pdf(?:$|[/?#]))", re.IGNORECASE)
@@ -74,6 +79,7 @@ REPORT_FIELDNAMES = [
     "pdf_url",
     "filename",
     "note",
+    "trail",   # added in 2.0.1 — appended last so positional readers keep working
 ]
 
 # Names of all boolean source flags in DiscoveryConfig (used for **kwargs passthrough)
@@ -86,6 +92,12 @@ _SOURCE_FLAG_NAMES = (
     "use_crossref",
     "use_landing_page",
 )
+
+# PMC Cloud Service (AWS Open Data). Replaced the OA Web Service and the
+# legacy FTP article files, which PMC removed in August 2026.
+# https://pmc.ncbi.nlm.nih.gov/tools/pmcaws/
+PMC_AWS_BUCKET = "pmc-oa-opendata"
+PMC_AWS_BASE = f"https://{PMC_AWS_BUCKET}.s3.amazonaws.com"
 
 # Crossref polite pool documented concurrency limit.
 # https://api.crossref.org/swagger-ui/index.html (rate limiting section)
@@ -129,6 +141,7 @@ class DownloadResult:
     pmcid_resolved: str = ""
     title: str = ""
     authors: str = ""        # populated when authors column is present in input CSV
+    trail: str = ""          # every discovery step and download attempt (2.0.1+)
 
     def as_dict(self) -> Dict[str, str]:
         """Serialize to a plain dict (e.g. for JSON / CSV reporting)."""
@@ -139,3 +152,20 @@ class DownloadResult:
     @property
     def ok(self) -> bool:
         return self.status == "downloaded"
+
+    @property
+    def trail_entries(self) -> List[str]:
+        """The trail split back into its entries."""
+        return self.trail.split(TRAIL_SEPARATOR) if self.trail else []
+
+
+def format_trail(entries: Iterable[str]) -> str:
+    """Join trail entries into one CSV-safe string, capping each entry's length."""
+    out = []
+    for e in entries:
+        e = " ".join(str(e).split())          # no newlines inside a CSV cell
+        e = e.replace(TRAIL_SEPARATOR, " / ")  # keep the separator unambiguous
+        if len(e) > TRAIL_ENTRY_MAX_CHARS:
+            e = e[: TRAIL_ENTRY_MAX_CHARS - 1] + "…"
+        out.append(e)
+    return TRAIL_SEPARATOR.join(out)

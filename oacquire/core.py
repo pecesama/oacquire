@@ -29,7 +29,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from .config import DEFAULT_TIMEOUT, DiscoveryConfig, DownloadResult, logger
+from .config import DEFAULT_TIMEOUT, DiscoveryConfig, DownloadResult, format_trail, logger
 from .http import build_session
 from .parsing import (choose_output_name, clean_text, extract_doi,
                      normalize_pmcid, normalize_pmid, safe_filename)
@@ -133,6 +133,7 @@ def retrieve_pdf(
 
     _session = session or build_session(timeout)
 
+    trail: List[str] = []
     resolved_pmcid, candidates = _collect_pdf_candidates(
         _session,
         doi=doi,
@@ -140,6 +141,7 @@ def retrieve_pdf(
         pmid=pmid_norm,
         title=title,
         cfg=cfg,
+        trail=trail,
     )
 
     if not candidates:
@@ -147,7 +149,12 @@ def retrieve_pdf(
             doi=doi, pmid=pmid_norm, pmcid_original=pmcid_norm,
             pmcid_resolved=resolved_pmcid, title=title, authors=authors,
             status="not_found", source="",
-            pdf_path=None, pdf_url="", note="no_pdf_url_found",
+            pdf_path=None, pdf_url="",
+            # A lookup that errored may hide an OA copy: flag it so a network
+            # outage is not read as "no open-access version exists".
+            note=("no_pdf_url_found:with_lookup_errors"
+                  if any("_error:" in t for t in trail) else "no_pdf_url_found"),
+            trail=format_trail(trail),
         )
 
     filename = choose_output_name(doi, resolved_pmcid, pmid_norm, title, 0)
@@ -157,6 +164,7 @@ def retrieve_pdf(
     last_note = ""
     for pdf_url, source, discovery_note in candidates:
         ok, download_note = download_file(_session, pdf_url, output_path, timeout, skip_existing)
+        trail.append(f"get:{source}:{download_note}")
 
         if ok and download_note == "already_exists":
             return DownloadResult(
@@ -164,6 +172,7 @@ def retrieve_pdf(
                 pmcid_resolved=resolved_pmcid, title=title, authors=authors,
                 status="skipped", source=source,
                 pdf_path=output_path, pdf_url=pdf_url, note=download_note,
+                trail=format_trail(trail),
             )
         if ok:
             return DownloadResult(
@@ -171,6 +180,7 @@ def retrieve_pdf(
                 pmcid_resolved=resolved_pmcid, title=title, authors=authors,
                 status="downloaded", source=source,
                 pdf_path=output_path, pdf_url=pdf_url, note=download_note,
+                trail=format_trail(trail),
             )
 
         last_note = f"{source}:{download_note}"
@@ -183,4 +193,5 @@ def retrieve_pdf(
         status="failed", source="",
         pdf_path=None, pdf_url="",
         note=f"all_candidates_failed:{last_note}",
+        trail=format_trail(trail),
     )

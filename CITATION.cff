@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+﻿cff-version: 1.2.0
 message: "If you use OAcquire in your research, please cite the paper (preferred-citation), not this software record."
 title: "OAcquire: A Multi-Source Corpus Acquisition Layer for Agentic Systematic Reviews"
 abstract: >-
@@ -9,8 +9,8 @@ abstract: >-
   single-call interface for LLM agents and automated pipelines, a batch CLI,
   and a browser-based interface for non-technical researchers.
 type: software
-version: 2.0.0
-date-released: 2026-07-15
+version: 2.0.1
+date-released: 2026-12-10
 license: MIT
 repository-code: "https://github.com/pecesama/oacquire"
 url: "https://oacquire.streamlit.app"
@@ -19,7 +19,7 @@ authors:
   - family-names: "Santana-Mancilla"
     given-names: "Pedro C."
     orcid: "https://orcid.org/0000-0002-4184-0116"
-    affiliation: "IHCLab, Facultad de Telemática, Universidad de Colima"
+    affiliation: "IHCLab, Facultad de TelemÃ¡tica, Universidad de Colima"
 keywords:
   - systematic review
   - PRISMA
@@ -41,3 +41,4 @@ preferred-citation:
     - family-names: "Santana-Mancilla"
       given-names: "Pedro C."
       orcid: "https://orcid.org/0000-0002-4184-0116"
+
