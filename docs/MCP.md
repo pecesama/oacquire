@@ -7,7 +7,7 @@ logic of its own.
 ## Install and start
 
 ```bash
-pip install "oacquire[mcp]"          # Python >= 3.10; works with mcp 1.x and 2.x
+pip install "oacquire[mcp]"          # works with mcp 1.x and 2.x
 export OACQUIRE_EMAIL="you@institution.edu"
 oacquire-mcp                          # stdio server; normally the client starts it
 ```

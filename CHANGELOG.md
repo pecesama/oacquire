@@ -13,9 +13,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/); versioning follo
   `docs/MCP.md`.
 - `examples/mcp_client.py`: minimal MCP client (retrieve one DOI, read its text).
 - Test workflow (`.github/workflows/tests.yml`): the offline suite on Linux,
-  macOS and Windows, Python 3.9–3.13, and the MCP tests against SDK 1.x and 2.x.
+  macOS and Windows, Python 3.10–3.13, and the MCP tests against SDK 1.x and 2.x.
 
 ### Changed
+- Requires Python 3.10 or later. Python 3.9 reached end of life in October 2025
+  and could no longer be set up on GitHub's Ubuntu runners; users on 3.9 can
+  stay on 2.0.1.
 - Citation: OAcquire is cited as software through its Zenodo record. `oacquire
   --citation`, `oacquire.CITATION`, `CITATION.cff` and the README now give the
   concept DOI and the installed version; the references to a companion paper

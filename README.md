@@ -164,7 +164,7 @@ number reviewers ask for and that most pipelines cannot produce.
 Agents that speak the Model Context Protocol (CrewAI, Claude Desktop, Cursor, custom harnesses) can call OAcquire as a tool:
 
 ```bash
-pip install "oacquire[mcp]"     # Python >= 3.10
+pip install "oacquire[mcp]"
 oacquire-mcp                    # stdio server, normally launched by the client
 ```
 
