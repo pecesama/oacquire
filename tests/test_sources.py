@@ -1,6 +1,4 @@
 """Source-adapter tests against recorded API fixtures (no network access)."""
-import pytest
-
 from oacquire.sources import pick_unpaywall_pdf_url
 
 

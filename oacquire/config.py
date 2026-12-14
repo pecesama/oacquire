@@ -9,25 +9,11 @@ Copyright (c) 2026 Pedro C. Santana-Mancilla. MIT License.
 
 from __future__ import annotations
 
-import csv
-import json
 import logging
 import re
-import sys
-import threading
-import time
-import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
-from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
-from urllib.parse import quote, urljoin, urlparse
-
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
-
+from typing import Dict, Iterable, List, NamedTuple, Optional
 
 # ---------------------------------------------------------------------------
 # Logger
@@ -37,7 +23,7 @@ logger = logging.getLogger("oacquire")
 # ---------------------------------------------------------------------------
 # Constants
 # ---------------------------------------------------------------------------
-TOOL_VERSION = "2.0.1"
+TOOL_VERSION = "2.1.0"
 DEFAULT_TIMEOUT = 30
 DEFAULT_DELAY = 0.5
 DEFAULT_WORKERS = 1
@@ -81,17 +67,6 @@ REPORT_FIELDNAMES = [
     "note",
     "trail",   # added in 2.0.1 — appended last so positional readers keep working
 ]
-
-# Names of all boolean source flags in DiscoveryConfig (used for **kwargs passthrough)
-_SOURCE_FLAG_NAMES = (
-    "use_pmc",
-    "use_europepmc",
-    "use_unpaywall",
-    "use_openalex",
-    "use_semantic_scholar",
-    "use_crossref",
-    "use_landing_page",
-)
 
 # PMC Cloud Service (AWS Open Data). Replaced the OA Web Service and the
 # legacy FTP article files, which PMC removed in August 2026.

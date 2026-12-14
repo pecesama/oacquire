@@ -10,9 +10,12 @@ exists, open an issue with the DOI and the `note` code from your report.
 git clone https://github.com/pecesama/oacquire.git
 cd oacquire
 pip install -e ".[dev]"
-pytest          # 40 tests, all offline
+pytest          # all offline
 pyflakes oacquire/
 ```
+
+GitHub Actions runs the same suite on every push and pull request
+(Linux, macOS and Windows; MCP SDK 1.x and 2.x).
 
 The test suite makes **no network calls**. Source adapters are tested against
 recorded API fixtures. Please keep it that way — tests that hit live APIs are

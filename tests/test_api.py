@@ -20,3 +20,10 @@ def test_version_is_semver():
 
 def test_citation_string_is_present():
     assert "OAcquire" in oacquire.CITATION
+
+
+def test_citation_cites_the_software_record():
+    assert "https://doi.org/10.5281/zenodo.21367806" in oacquire.CITATION
+    assert f"(Version {oacquire.__version__})" in oacquire.CITATION
+    assert "[Computer software]" in oacquire.CITATION
+    assert "preprint" not in oacquire.CITATION

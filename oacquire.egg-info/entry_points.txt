@@ -1,2 +1,0 @@
-[console_scripts]
-oacquire = oacquire.cli:main

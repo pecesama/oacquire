@@ -25,8 +25,8 @@ Example
 
 Citation
 --------
-If you use OAcquire in your research, please cite the accompanying paper.
-See CITATION.cff or run `oacquire --citation`.
+If you use OAcquire in your research, cite the software (Zenodo concept DOI
+10.5281/zenodo.21367806). See CITATION.cff or run `oacquire --citation`.
 
 Copyright (c) 2026 Pedro C. Santana-Mancilla. MIT License.
 """
@@ -48,10 +48,15 @@ __version__ = TOOL_VERSION
 __author__ = "Pedro C. Santana-Mancilla"
 __license__ = "MIT"
 
+# Concept DOI: always resolves to the latest archived version. The version DOI
+# is minted by Zenodo after each release, so it cannot be written here; the
+# version number identifies the exact release that produced a result.
+ZENODO_CONCEPT_DOI = "10.5281/zenodo.21367806"
+
 CITATION = (
     "Santana-Mancilla, P. C. (2026). OAcquire: A Multi-Source Corpus Acquisition "
-    "Layer for Agentic Systematic Reviews. arXiv preprint. "
-    "Software archived at Zenodo, DOI: 10.5281/zenodo.21367807"
+    f"Layer for Agentic Systematic Reviews (Version {TOOL_VERSION}) [Computer software]. "
+    f"Zenodo. https://doi.org/{ZENODO_CONCEPT_DOI}"
 )
 
 __all__ = [

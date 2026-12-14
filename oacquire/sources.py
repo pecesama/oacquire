@@ -11,30 +11,23 @@ Copyright (c) 2026 Pedro C. Santana-Mancilla. MIT License.
 
 from __future__ import annotations
 
-import csv
-import json
-import logging
 import re
-import sys
 import threading
-import time
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass
-from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
-from urllib.parse import quote, urljoin, urlparse, urlsplit, urlunsplit
+from typing import Dict, List, Optional, Sequence, Tuple
+from urllib.parse import quote, urlsplit, urlunsplit
 
 import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
-from .config import (CROSSREF_MAX_WORKERS, PDF_LIKE_RE, PMC_AWS_BASE, PMC_AWS_BUCKET,
-                     DiscoveryConfig, logger)
+from .config import PDF_LIKE_RE, PMC_AWS_BASE, PMC_AWS_BUCKET, DiscoveryConfig, logger
 from .http import http_get
-from .parsing import (PDFLinkHTMLParser, clean_text, extract_doi, normalize_pmcid,
-                     normalize_pmid, safe_filename, unique_preserve_order)
+from .parsing import (
+    PDFLinkHTMLParser,
+    clean_text,
+    normalize_pmcid,
+    unique_preserve_order,
+)
 
 # ---------------------------------------------------------------------------
 # LAYER 1 — CORE LIBRARY: source-specific finders

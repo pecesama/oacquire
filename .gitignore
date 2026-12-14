@@ -15,3 +15,14 @@ pdfs/
 # Temporary and local report files
 *.part
 download_report.csv
+# Build and packaging artifacts
+build/
+dist/
+*.egg-info/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Default output folder of the MCP server
+oacquire_pdfs/

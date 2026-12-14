@@ -10,33 +10,33 @@ Copyright (c) 2026 Pedro C. Santana-Mancilla. MIT License.
 from __future__ import annotations
 
 import argparse
-import os
-
 import csv
 import json
 import logging
-import re
+import os
 import sys
 import threading
 import time
-import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass
-from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
-from urllib.parse import quote, urljoin, urlparse
+from typing import Dict, List
 
 import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
-from .config import (CROSSREF_MAX_WORKERS, DEFAULT_DELAY, DEFAULT_TIMEOUT, DEFAULT_WORKERS,
-                     REPORT_FIELDNAMES, TOOL_VERSION, DiscoveryConfig, DownloadResult,
-                     _SOURCE_FLAG_NAMES, logger)
+from .config import (
+    CROSSREF_MAX_WORKERS,
+    DEFAULT_DELAY,
+    DEFAULT_TIMEOUT,
+    DEFAULT_WORKERS,
+    REPORT_FIELDNAMES,
+    TOOL_VERSION,
+    DiscoveryConfig,
+    logger,
+)
+from .core import retrieve_pdf
 from .http import build_session
 from .parsing import clean_text, detect_column, iter_rows
-from .core import retrieve_pdf
+
 
 # ---------------------------------------------------------------------------
 # CLI
@@ -375,6 +375,16 @@ def main() -> int:
     }
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0
+
+
+def mcp_main() -> int:
+    """Entry point of ``oacquire-mcp``: a clear message if the extra is missing."""
+    try:
+        from .mcp_server import main as server_main
+    except ImportError as exc:
+        print(exc, file=sys.stderr)
+        return 1
+    return server_main()
 
 
 if __name__ == "__main__":

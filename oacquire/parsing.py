@@ -10,25 +10,14 @@ Copyright (c) 2026 Pedro C. Santana-Mancilla. MIT License.
 from __future__ import annotations
 
 import csv
-import json
-import logging
 import re
-import sys
-import threading
-import time
-import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
-from urllib.parse import quote, urljoin, urlparse
+from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+from urllib.parse import urljoin
 
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
+from .config import DOI_REGEX, META_PDF_NAMES, META_PDF_PROPERTIES, PDF_LIKE_RE
 
-from .config import (DOI_REGEX, META_PDF_NAMES, META_PDF_PROPERTIES, PDF_LIKE_RE, logger)
 
 # ---------------------------------------------------------------------------
 # HTML parser for landing-page PDF discovery

@@ -1,0 +1,2 @@
+# The MCP tests import shared fixtures that are not named test_*.py
+include tests/*.py

@@ -4,6 +4,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/oacquire.svg)](https://pypi.org/project/oacquire/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21367806.svg)](https://doi.org/10.5281/zenodo.21367806)
+[![Tests](https://github.com/pecesama/oacquire/actions/workflows/tests.yml/badge.svg)](https://github.com/pecesama/oacquire/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/pecesama/oacquire/blob/main/LICENSE)
 
 > **🌐 Try it in your browser — no installation:** **[openacquire.streamlit.app](https://openacquire.streamlit.app)**
@@ -35,6 +36,7 @@ Three layers, deliberately separated so each is usable and testable in isolation
 
 ```
 LAYER 3  cli.py       Batch CSV workflows. JSON summary → stdout, logs → stderr.
+         mcp_server.py  The same call exposed to MCP-capable agents (optional extra).
 LAYER 2  core.py      retrieve_pdf() — one typed call, no side effects, no sys.exit.
 LAYER 1  sources.py   Seven source adapters + the candidate cascade.
 ```
@@ -118,6 +120,7 @@ elif result.status == "not_found":
 | `pdf_path` | `Path \| None` | Path to the saved file |
 | `pdf_url` | `str` | URL used |
 | `note` | `str` | Diagnostic code (see below) |
+| `trail` | `str` | Every discovery step and download attempt, `" \| "`-separated (`trail_entries` gives the list) |
 
 ### Agent loop
 
@@ -156,6 +159,17 @@ The `unresolved` list is not a dead end — it is your PRISMA "reports not
 retrieved" count, already itemised with the reason each work failed. That is the
 number reviewers ask for and that most pipelines cannot produce.
 
+### MCP server
+
+Agents that speak the Model Context Protocol (CrewAI, Claude Desktop, Cursor, custom harnesses) can call OAcquire as a tool:
+
+```bash
+pip install "oacquire[mcp]"     # Python >= 3.10
+oacquire-mcp                    # stdio server, normally launched by the client
+```
+
+It exposes `retrieve_fulltext` (status `retrieved` / `not_found` / `failed`, with source, diagnostic and the full trail) and `read_fulltext`. Configuration, result semantics and client notes are in [docs/MCP.md](docs/MCP.md); `examples/mcp_client.py` is a minimal client.
+
 ## The audit log
 
 `download_report.csv` is not a convenience — it is the point. Each row records what was attempted, what succeeded, and *why* a failure occurred:
@@ -168,6 +182,10 @@ number reviewers ask for and that most pipelines cannot produce.
 | `not_pdf_magic_bytes:{ct}` | HTML served as PDF — rejected |
 | `http_error:403` | Paywall or bot block |
 | `all_candidates_failed:{src}:{why}` | Every candidate URL exhausted |
+| `no_pdf_url_found` | No source returned a candidate URL |
+| `no_pdf_url_found:with_lookup_errors` | Same, but at least one source did not answer — not evidence that no OA copy exists |
+
+The `trail` column lists every step behind that note, source by source.
 
 This distinguishes *"no open-access version exists"* from *"an OA version exists but retrieval failed"* — a distinction that matters for honest PRISMA reporting and that, to our knowledge, no comparable tool records.
 
@@ -212,18 +230,21 @@ streamlit run app/streamlit_app.py
 
 ## Citing OAcquire
 
-If OAcquire contributes to work you publish, please cite the **paper**, not the software archive — this keeps citations consolidated in indexed databases:
+If OAcquire contributes to work you publish, please cite the software archive on Zenodo:
 
 ```bibtex
-@article{santanamancilla2026oacquire,
-  title   = {OAcquire: A Multi-Source Corpus Acquisition Layer for Agentic Systematic Reviews},
-  author  = {Santana-Mancilla, Pedro C.},
-  journal = {arXiv preprint},
-  year    = {2026}
+@software{santanamancilla2026oacquire,
+  author    = {Santana-Mancilla, Pedro C.},
+  title     = {OAcquire: A Multi-Source Corpus Acquisition Layer for Agentic Systematic Reviews},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {2.1.0},
+  doi       = {10.5281/zenodo.21367806},
+  url       = {https://doi.org/10.5281/zenodo.21367806}
 }
 ```
 
-For exact reproducibility, additionally cite the version you ran (e.g. *"retrieval performed with OAcquire v2.0.0, DOI 10.5281/zenodo.21367807"*). Run `oacquire --citation` to print the current canonical citation.
+The DOI above is the concept DOI and always resolves to the latest release. To cite the exact release you ran, use its version DOI from the [Zenodo record](https://doi.org/10.5281/zenodo.21367806). `oacquire --citation` prints the citation for the installed version.
 
 ## Contributing
 

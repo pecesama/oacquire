@@ -10,31 +10,21 @@ Copyright (c) 2026 Pedro C. Santana-Mancilla. MIT License.
 
 from __future__ import annotations
 
-import csv
-import json
-import logging
-import re
-import sys
-import threading
-import time
-import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import asdict, dataclass
-from html.parser import HTMLParser
 from pathlib import Path
-from typing import Dict, Iterable, List, NamedTuple, Optional, Sequence, Tuple
-from urllib.parse import quote, urljoin, urlparse
+from typing import List, Optional
 
 import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
 
-from .config import DEFAULT_TIMEOUT, DiscoveryConfig, DownloadResult, format_trail, logger
+from .config import (
+    DEFAULT_TIMEOUT,
+    DiscoveryConfig,
+    DownloadResult,
+    format_trail,
+    logger,
+)
 from .http import build_session
-from .parsing import (choose_output_name, clean_text, extract_doi,
-                     normalize_pmcid, normalize_pmid, safe_filename)
-from .sources import (_collect_pdf_candidates, convert_to_pmcid, discover_pdf,
-                      download_file)
+from .parsing import choose_output_name, extract_doi, normalize_pmcid, normalize_pmid
+from .sources import _collect_pdf_candidates, download_file
 
 # ---------------------------------------------------------------------------
 # LAYER 2 — AGENT INTERFACE: retrieve_pdf()
